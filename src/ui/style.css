@@ -1,0 +1,123 @@
+/* --- GLOBAL FONT & BACKGROUND --- */
+body {
+    font-family: 'Inter', sans-serif;
+    color: #E0E0E0; /* Light grey text for readability */
+    background-color: #121212; /* Dark background */
+}
+
+/* --- MAIN CONTAINER & HEADINGS --- */
+.block-container {
+    padding-top: 1.2rem !important;
+    padding-bottom: 1.6rem !important;
+    max-width: 98% !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF; /* White headings */
+    font-weight: 600;
+}
+
+h1 { font-size: 2.0rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.12rem; }
+h5 { font-size: 1.0rem; }
+h6 { font-size: 0.9rem; }
+
+/* --- METRIC CARDS (Top Tickers) --- */
+div[data-testid="metric-container"] {
+    background-color: #1E1E1E;
+    border: 1px solid #333333;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+}
+div[data-testid="stMetricLabel"] {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    color: #A0A0A0 !important;
+}
+
+/* --- BUTTONS --- */
+.stButton > button {
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    border: 1px solid #4CAF50; /* Green border for primary action */
+    background-color: #4CAF50;
+    color: #FFFFFF;
+}
+
+.stButton > button:hover {
+    border-color: #45a049;
+    background-color: #45a049;
+    color: #FFFFFF;
+}
+
+/* Special styling for SELL buttons */
+.stButton > button:nth-child(2) { /* Assuming Sell is the second button */
+    border: 1px solid #F44336; /* Red border */
+    background-color: #F44336;
+}
+.stButton > button:nth-child(2):hover {
+    border-color: #d32f2f;
+    background-color: #d32f2f;
+}
+
+/* --- TABS & RADIO BUTTONS --- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 2px solid #333333;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent;
+    border-radius: 6px 6px 0 0;
+    padding: 8px 16px;
+    color: #A0A0A0;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: #1E1E1E;
+    color: #FFFFFF;
+    border-bottom: 2px solid #4CAF50;
+}
+
+div[role="radiogroup"] {
+    justify-content: flex-start;
+}
+
+/* --- INPUTS & SELECTBOXES --- */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stSelectbox > div > div > div {
+    background-color: #2C2C2C;
+    border: 1px solid #444444;
+    color: #E0E0E0;
+    border-radius: 6px;
+}
+
+/* --- DATAFRAME / TABLES --- */
+.stDataFrame {
+    background-color: #1E1E1E;
+    border-radius: 8px;
+}
+
+/* --- COMPACT BUTTONS & POPOVERS --- */
+.stButton > button, div[data-testid="stPopover"] > button {
+    padding: 2px 8px !important;
+    min-height: 24px !important;
+    font-size: 0.8rem !important;
+}
+
+div[data-testid="stPopoverBody"] {
+    background-color: #2C2C2C;
+    border: 1px solid #444444;
+    border-radius: 8px;
+}
