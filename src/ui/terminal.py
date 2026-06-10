@@ -274,7 +274,8 @@ def render_pro_terminal():
 
                 with chain_tabs[0]:
                     if exp_nifty:
-                        sel_exp_nifty = st.selectbox("Expiry Date", exp_nifty, key="exp_nifty")
+                        sel_exp_nifty = exp_nifty[0]
+                        st.markdown(f"**Expiry Date:** {sel_exp_nifty}")
                         df_nifty_filtered, _, _ = get_live_display_chain("NIFTY", sel_exp_nifty)
                         if not df_nifty_filtered.empty:
                             st.dataframe(df_nifty_filtered.style.format(format_dict).apply(highlight_strike),
@@ -283,7 +284,8 @@ def render_pro_terminal():
                             st.error("No NIFTY strikes found for this expiry.")
                 with chain_tabs[1]:
                     if exp_bank:
-                        sel_exp_bank = st.selectbox("Expiry Date", exp_bank, key="exp_bank")
+                        sel_exp_bank = exp_bank[0]
+                        st.markdown(f"**Expiry Date:** {sel_exp_bank}")
                         df_bank_filtered, _, _ = get_live_display_chain("BANKNIFTY", sel_exp_bank)
                         if not df_bank_filtered.empty:
                             st.dataframe(df_bank_filtered.style.format(format_dict).apply(highlight_strike),
@@ -292,7 +294,8 @@ def render_pro_terminal():
                             st.error("No BANKNIFTY strikes found for this expiry.")
                 with chain_tabs[2]:
                     if exp_fin:
-                        sel_exp_fin = st.selectbox("Expiry Date", exp_fin, key="exp_fin")
+                        sel_exp_fin = exp_fin[0]
+                        st.markdown(f"**Expiry Date:** {sel_exp_fin}")
                         df_fin_filtered, _, _ = get_live_display_chain("FINNIFTY", sel_exp_fin)
                         if not df_fin_filtered.empty:
                             st.dataframe(df_fin_filtered.style.format(format_dict).apply(highlight_strike),
@@ -353,7 +356,8 @@ def render_pro_terminal():
                 # Fetch expiries for the execute trade section dynamically
                 expiries = records.get('expiryDates', []) if records else []
                 if expiries:
-                    exec_expiry = st.selectbox("Expiry Date", expiries, key="exec_expiry")
+                    exec_expiry = expiries[0]
+                    st.markdown(f"**Expiry Date:** {exec_expiry}")
                 else:
                     exec_expiry = None
                     st.warning("No expiries found.")
@@ -420,14 +424,13 @@ def render_pro_terminal():
                             st.success(
                                 f"Executed {trade_action} at ₹{live_price}! (Averaged/Squared off if applicable)")
                         else:
-                            st.error(f"Failed to fetch Market Price. Strike: {selected_strike}, Expiry: {exec_expiry}")
+                            st.error("Failed to fetch Market Price. The selected strike is not available.")
                             st.stop()
                     else:
                         st.session_state.pending_orders.append({
                             "ID": str(uuid.uuid4())[:8], "Pos_ID": None, "Type": "Entry", "Action": trade_action,
                             "Strike": selected_strike, "OptType": option_type, "Quantity": quantity,
-                            "Limit Price": entry_price, "Target": target_price, "SL": sl_price,
-                            "Expiry": exec_expiry
+                            "Limit Price": entry_price, "Target": target_price, "SL": sl_price
                         })
                         st.success(f"Pending Entry Limit placed at ₹{entry_price}!")
 
@@ -438,22 +441,7 @@ def render_pro_terminal():
 
             if chain_data and len(st.session_state.pending_orders) > 0:
                 for po in st.session_state.pending_orders[:]:
-                    # Filter chain_data by the stored expiry for the pending order
-                    po_chain_data = chain_data
-                    if po.get("Expiry"):
-                        target_exp_po = str(po['Expiry']).strip().lower()
-                        po_chain_data = []
-                        for item in chain_data:
-                            root_exp = str(item.get('expiryDate', '')).strip().lower()
-                            ce_dict = item.get('CE')
-                            ce_exp = str(ce_dict.get('expiryDate', '')).strip().lower() if isinstance(ce_dict, dict) else ""
-                            pe_dict = item.get('PE')
-                            pe_exp = str(pe_dict.get('expiryDate', '')).strip().lower() if isinstance(pe_dict, dict) else ""
-                            
-                            if target_exp_po in [root_exp, ce_exp, pe_exp]:
-                                po_chain_data.append(item)
-
-                    live_ltp = get_ltp_from_chain(po_chain_data, po['Strike'], po['OptType'])
+                    live_ltp = get_ltp_from_chain(chain_data, po['Strike'], po['OptType'])
                     if live_ltp is not None:
                         triggered = False
                         if po['Type'] == "Entry":
